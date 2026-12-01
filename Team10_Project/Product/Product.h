@@ -20,8 +20,8 @@ public:
 	void set_ID(int id);
 	void set_name(string name);
 	void set_category(string category);
-	void set_price(int price);
-	void set_stock(int stock);
+	bool set_price(int price);
+	bool set_stock(int stock);
 };
 
 class ProductList {
@@ -31,8 +31,7 @@ public:
 	ProductList();
 	bool Add(int id, string name, string category, int price, int stock);
 	bool Remove(int removedProductID);
-	Product* Search(int searchedProductID);
-	bool Find(int findProductID);
-	bool Get(string getProductName);
+	Product* Find(int searchedProductID);
+	Product* Get(string getProductName);
 	~ProductList();
 };

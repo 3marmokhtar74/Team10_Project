@@ -36,12 +36,20 @@ void Product::set_category(string category) {
     this->category = category;
 }
 
-void Product::set_price(int price) {
-    this->price = price;
+bool Product::set_price(int price) {
+    if (price > 0) {
+        this->price = price;
+        return true;
+    }
+	else { return false; }
 }
 
-void Product::set_stock(int stock) {
-    this->stock = stock;
+bool Product::set_stock(int stock) {
+    if (stock > 0) {
+        this->stock = stock;
+        return true;
+    }
+	else { return false; }
 }
 
 ProductList::ProductList() {
@@ -61,6 +69,7 @@ bool ProductList::Add(int id, string name, string category, int price, int stock
     if (price <= 0 || stock < 0) { return false; }
     while (curr) {
         if (curr->get_ID() == id) { return false; }
+        curr = curr->next;
     }
     Product* newProduct = new Product(id, name, category, price, stock);
     newProduct->next = head;
@@ -90,7 +99,7 @@ bool ProductList::Remove(int removedProductID) {
     return false;
 }
 
-Product* ProductList::Search(int searchedProductID) {
+Product* ProductList::Find(int searchedProductID) {
     Product* curr = head;
     while (curr) {
         if (curr->get_ID() == searchedProductID) {
@@ -98,28 +107,18 @@ Product* ProductList::Search(int searchedProductID) {
         }
         curr = curr->next;
     }
+    return nullptr;
 }
 
-bool ProductList::Find(int findProductID) {
-    Product* curr = head;
-    while (curr) {
-        if (curr->get_ID() == findProductID) {
-            return true;
-        }
-        curr = curr->next;
-    }
-    return false;
-}
-
-bool ProductList::Get(string getProductName) {
+Product* ProductList::Get(string getProductName) {
     Product* curr = head;
     while (curr) {
         if (curr->get_name() == getProductName) {
-            return true;
+            return curr;
         }
         curr = curr->next;
     }
-    return false;
+    return nullptr;
 }
 
 

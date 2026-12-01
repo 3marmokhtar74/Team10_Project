@@ -3,7 +3,7 @@
 #include "CustomerCart.h"
 using namespace std;
 
-enum CustomerType { regular, express };
+enum CustomerType { R, E };
 enum CustomerStatus { waiting, in_service, done, left_store, unserved };
 
 class Customer
@@ -47,8 +47,8 @@ public:
     void set_bill_total(int total);
     void set_accepted_items(int accepted);
     void set_rejected_units(int rejected);
-    void mark_done() { status = done; }
-    void mark_left() { status = left_store; }
+    void mark_done();
+    void mark_left();
     void mark_unserved(int rejected);
     void mark_undone();
     int get_priority_score() const;
@@ -62,8 +62,8 @@ public:
     Customers();
     ~Customers();
     bool isEmpty() const;
-    void push_front(Customer item);
-    void push_back(Customer item);
+    void push_front(Customer* item);
+    void push_back(Customer* item);
     bool pop_front();
     bool pop_back();
     bool remove(int id);

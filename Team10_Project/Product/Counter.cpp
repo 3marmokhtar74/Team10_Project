@@ -127,6 +127,63 @@ int PriorityQueue::peekPriority() const {
     return head->get_priority();
 }
 
+RegularCounter::RegularCounter(int open, int break_t, int break_d) {
+    open_time = open;
+    break_time = break_t;
+    break_duration = break_d;
+}
+
+int RegularCounter::get_open_time() const {
+    return open_time;
+}
+
+int RegularCounter::get_break_time() const {
+    return break_time;
+}
+
+int RegularCounter::get_break_duration() const {
+    return break_duration;
+}
+
+RegularCounterQueue* RegularCounter::get_queue() {
+    return queue;
+}
+
+RegularCounter::~RegularCounter() {
+    delete queue;
+}
+
+ExpressCounter::ExpressCounter(int open, int break_t, int break_d) {
+    open_time = open;
+    break_time = break_t;
+    break_duration = break_d;
+    customerToServe = nullptr;
+}
+
+int ExpressCounter::get_open_time() const {
+    return open_time;
+}
+
+int ExpressCounter::get_break_time() const {
+    return break_time;
+}
+
+int ExpressCounter::get_break_duration() const {
+    return break_duration;
+}
+
+Customer* ExpressCounter::get_customerToServe() {
+    return customerToServe;
+}
+
+void ExpressCounter::set_customerToServe(Customer* c) {
+    customerToServe = c;
+}
+
+ExpressCounter::~ExpressCounter() {
+	customerToServe = nullptr;
+}
+
 
 
 

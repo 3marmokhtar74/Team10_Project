@@ -52,4 +52,35 @@ public:
     int peekPriority() const;
 };
 
+class RegularCounter {
+private:
+	int open_time;
+	int break_time;
+	int break_duration;
+	RegularCounterQueue* queue;
+public:
+    RegularCounter(int open, int break_t, int break_d);
+	~RegularCounter();
+    int get_open_time() const;
+    int get_break_time() const;
+    int get_break_duration() const;
+	RegularCounterQueue* get_queue();
+};
+
+class ExpressCounter {
+private:
+    int open_time;
+    int break_time;
+    int break_duration;
+	Customer* customerToServe;
+public:
+    ExpressCounter(int open, int break_t, int break_d);
+	~ExpressCounter();
+    int get_open_time() const;
+    int get_break_time() const;
+    int get_break_duration() const;
+    Customer* get_customerToServe();
+	void set_customerToServe(Customer* c);
+};
+
 

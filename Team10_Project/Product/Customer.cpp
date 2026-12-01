@@ -116,9 +116,8 @@ bool Customers::isEmpty() const {
     return head == nullptr;
 }
 
-void Customers::push_front(Customer item) {
-    Customer* n = new Customer(item);
-
+void Customers::push_front(Customer* item) {
+    Customer* n = item;
     if (head == nullptr) {
         head = n;
         tail = n;
@@ -130,9 +129,8 @@ void Customers::push_front(Customer item) {
     }
 }
 
-void Customers::push_back(Customer item) {
-    Customer* n = new Customer(item);
-
+void Customers::push_back(Customer* item) {
+    Customer* n = item;
     if (tail == nullptr) {
         head = n;
         tail = n;

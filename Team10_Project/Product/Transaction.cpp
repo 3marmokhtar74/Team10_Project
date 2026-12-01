@@ -7,8 +7,6 @@ Transaction::Transaction(int transactionNo, Customer* c)
     next = nullptr;
 }
 
-Transaction::~Transaction() = default;
-
 int Transaction::getTransactionNo() const {
     return TransactionNo;
 }
@@ -35,6 +33,7 @@ double Transaction::getBill() const {
 
 TransactionStack::TransactionStack() {
     top = nullptr;
+    count = 0;
 }
 
 TransactionStack::~TransactionStack() {

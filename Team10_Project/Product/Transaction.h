@@ -1,20 +1,6 @@
 #pragma once
 #include "Customer.h"
 
-class TransactionStack {
-private:
-    Transaction* top;
-public:
-    int count;
-    //static TransactionStack& getInstance();
-    TransactionStack();
-    ~TransactionStack();
-    void push(int transactionNo, Customer* customer);
-    void pop();
-    bool isEmpty() const;
-    Transaction* peek() const;
-};
-
 class Transaction {
 private:
     int TransactionNo;
@@ -29,4 +15,17 @@ public:
 
     CustomerCart* getCart() const;
     double getBill() const;
+};
+
+class TransactionStack {
+private:
+    Transaction* top;
+public:
+    int count;
+    TransactionStack();
+    ~TransactionStack();
+    void push(int transactionNo, Customer* customer);
+    void pop();
+    bool isEmpty() const;
+    Transaction* peek() const;
 };
