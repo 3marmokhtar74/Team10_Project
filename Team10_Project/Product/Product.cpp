@@ -95,6 +95,8 @@ bool ProductList::Remove(int removedProductID) {
             delete temp;
             return true;
         }
+		prev = curr;
+		curr = curr->next;
     }
     return false;
 }

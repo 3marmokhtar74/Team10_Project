@@ -12,7 +12,7 @@
 using namespace std;
 
 int main() {
-    ifstream file("input.txt");
+    ifstream file("input3.txt");
     string line;
     OperationQueue operations;
     ProductList products;
