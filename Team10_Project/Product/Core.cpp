@@ -136,11 +136,13 @@ int main() {
                 break;
             }
             case 'O': {
-                //Sort the products according to the mentioned constraint
+                int TS;
+                string key, order;
+				file >> TS >> key >> order;
+				operations.enqueue("O " + to_string(TS) + " " + key + " " + order);
                 break;
             }
             case 'R': {
-                //Restock a product's stock
 				int productID, TS, stock;
 				file >> TS >> productID >> stock;
 				Product* prod = products.Find(productID);
@@ -149,11 +151,12 @@ int main() {
                 break;
             }
             case 'U': {
-                //Urgent escalation
+				int customerID, TS;
+				file >> TS >> customerID;
+				operations.enqueue("U " + to_string(TS) + " " + to_string(customerID));
                 break;
             }
             case 'Z': {
-                //Undo last transaction occured
                 int TS;
 				file >> TS;
 				transactions.pop();
